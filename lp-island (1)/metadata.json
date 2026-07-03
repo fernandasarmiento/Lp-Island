@@ -1,0 +1,6 @@
+{
+  "name": "LP Island",
+  "description": "A cozy, gamified platform to learn and master Leadership Principles through interactive lessons, ecological scenario quests, and STAR method interviews with cute dinosaur guardians.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

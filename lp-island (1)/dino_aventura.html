@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dino-Aventura: Guía de Liderazgo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-900 selection:bg-emerald-600 selection:text-white pb-12">
+
+    <div id="app" class="max-w-5xl mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full text-xs font-bold uppercase tracking-widest mb-3">
+                🏝️ LP Island Special Edition
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black text-emerald-800 mb-2 tracking-tight">Dino-Aventura</h1>
+            <p class="text-slate-600 font-medium max-w-xl mx-auto text-sm md:text-base">
+                Selecciona un mundo para explorar los 16 principios de liderazgo de Amazon resguardados por los sabios dinosaurios de la isla.
+            </p>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="mb-6 bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center text-lg">
+                    🏆
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-bold uppercase tracking-wider font-mono">Progreso de Liderazgo</div>
+                    <div class="text-sm font-black text-slate-800">
+                        <span id="completed-count">0</span> de 16 Mundos Completados
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="resetProgress()" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold px-3 py-2 rounded-xl transition uppercase tracking-wider font-mono">
+                    Reiniciar Progreso
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu / grid -->
+        <div id="menu" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Los botones se generarán dinámicamente -->
+        </div>
+
+        <!-- Detalle del mundo -->
+        <div id="detalle" class="hidden bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-slate-200 max-w-2xl mx-auto animate-fade-in">
+            <button onclick="volverAlMenu()" class="inline-flex items-center gap-2 text-emerald-600 hover:text-emerald-700 font-black mb-6 transition">
+                <span>←</span> Volver al Menú de Mundos
+            </button>
+            <div id="contenido-mundo"></div>
+        </div>
+    </div>
+
+    <script>
+        // Retro audio synthesizer
+        function playSound(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                if (!ctx) return;
+                
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                const now = ctx.currentTime;
+                
+                if (type === 'success') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(330, now);
+                    osc.frequency.setValueAtTime(440, now + 0.1);
+                    osc.frequency.setValueAtTime(554, now + 0.2);
+                    osc.frequency.setValueAtTime(660, now + 0.3);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'fail') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, now);
+                    osc.frequency.setValueAtTime(120, now + 0.15);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    osc.frequency.exponentialRampToValueAtTime(300, now + 0.08);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                }
+            } catch (e) {
+                console.warn("Audio Context blocked or unsupported.", e);
+            }
+        }
+
+        const mundos = [
+            {
+                "id": "1",
+                "nombre_mundo": "El Nido Ancestral de Tricy",
+                "principio": "Customer Obsession (Obsesión por el Cliente)",
+                "emoji": "🌋",
+                "guardian": {
+                    "nombre": "Tricy",
+                    "especie": "Triceratops",
+                    "descripcion_breve": "Defensora implacable de los nidos más indefensos."
+                },
+                "historia": "Una tormenta gélida se acerca rápidamente. El frío amenaza con congelar los huevos de los velociraptores vecinos.",
+                "mision": "Ayuda a Tricy a movilizar raciones de carbón térmico enfocadas en los nidos vulnerables.",
+                "quiz": {
+                    "pregunta": "¿Cómo debe actuar el héroe ante la emergencia?",
+                    "opciones": [
+                        "Guardar el carbón para el invierno de su propia manada.",
+                        "Llevar carbón a los nidos vulnerables trabajando desde sus necesidades.",
+                        "Esperar a la resolución formal del consejo de la isla.",
+                        "Ignorar el llamado para evitar riesgos en el camino helado."
+                    ],
+                    "correcta": "Llevar carbón a los nidos vulnerables trabajando desde sus necesidades."
+                }
+            },
+            {
+                "id": "2",
+                "nombre_mundo": "El Puente del Gran Cañón",
+                "principio": "Ownership (Sentido de Propiedad)",
+                "emoji": "🌉",
+                "guardian": {
+                    "nombre": "Rex",
+                    "especie": "Tiranosaurio Rex",
+                    "descripcion_breve": "El protector de los caminos."
+                },
+                "historia": "El puente tiene grietas profundas y amenaza con colapsar.",
+                "mision": "Repara el puente usando maderas de pino antes de la tormenta.",
+                "quiz": {
+                    "pregunta": "¿Qué decisión toma un verdadero guardián?",
+                    "opciones": [
+                        "No hacer nada y esperar a que el dueño asignado lo arregle.",
+                        "Reparar el puente pensando en toda la isla, sin decir 'ese no es mi trabajo'.",
+                        "Poner un cartel de advertencia y continuar con su ruta de patrulla.",
+                        "Cobrar peaje para financiar la reparación futura por un tercero."
+                    ],
+                    "correcta": "Reparar el puente pensando en toda la isla, sin decir 'ese no es mi trabajo'."
+                }
+            },
+            {
+                "id": "3",
+                "nombre_mundo": "Las Cuevas de Vapor y Bambú",
+                "principio": "Invent and Simplify (Inventar y Simplificar)",
+                "emoji": "🎋",
+                "guardian": {
+                    "nombre": "Ptero",
+                    "especie": "Pterodáctilo",
+                    "descripcion_breve": "Señor de los cielos que busca soluciones sencillas y ágiles."
+                },
+                "historia": "Las cuevas de agua caliente sufren una acumulación peligrosa de vapor basáltico y corren el riesgo de explotar.",
+                "mision": "Construir una red de canales de bambú ligero para aliviar la presión de vapor volcánico rápidamente.",
+                "quiz": {
+                    "pregunta": "¿Cómo resolvemos el peligro de la acumulación de vapor?",
+                    "opciones": [
+                        "Usando canales de bambú locales de forma simple, rápida y práctica.",
+                        "Fundiendo metales pesados para diseñar tuberías gigantes de cobre.",
+                        "Exigiendo a los aliados que soplen con palmas secas todo el día.",
+                        "Clausurando las cuevas sagradas permanentemente para evitar riesgos."
+                    ],
+                    "correcta": "Usando canales de bambú locales de forma simple, rápida y práctica."
+                }
+            },
+            {
+                "id": "4",
+                "nombre_mundo": "La Ladera del Viento Sutil",
+                "principio": "Are Right, A Lot (Tienen Razón, Muchas Veces)",
+                "emoji": "🍃",
+                "guardian": {
+                    "nombre": "Allo",
+                    "especie": "Allosaurus",
+                    "descripcion_breve": "Estratega militar con agudos instintos y gran disposición a escuchar."
+                },
+                "historia": "Allo detecta vibraciones invisibles en la ladera este que señalan un inminente deslave, pero la manada prefiere quedarse por comodidad.",
+                "mision": "Recopilar datos de humedad de la tierra y convencer a la manada antes del desastre.",
+                "quiz": {
+                    "pregunta": "¿Cómo demuestra Allo que su intuición sobre la ladera es la correcta?",
+                    "opciones": [
+                        "Contrastando la humedad del suelo con datos objetivos y escuchando opiniones diversas.",
+                        "Gritando y asustando a los habitantes para que huyan por pánico ciego.",
+                        "Tirando piedras a ver si la ladera se cae antes de tiempo por azar.",
+                        "Esperando a que ocurra el deslave para decir 'se los advertí' al grupo."
+                    ],
+                    "correcta": "Contrastando la humedad del suelo con datos objetivos y escuchando opiniones diversas."
+                }
+            },
+            {
+                "id": "5",
+                "nombre_mundo": "La Selva de las Bayas de Jade",
+                "principio": "Learn and Be Curious (Aprender y Ser Curioso)",
+                "emoji": "🌿",
+                "guardian": {
+                    "nombre": "Veloci",
+                    "especie": "Velociraptor",
+                    "descripcion_breve": "Explorador insaciable que adora descifrar secretos botánicos."
+                },
+                "historia": "Una plaga misteriosa está secando las bayas medicinales que curan la fiebre prehistórica.",
+                "mision": "Investigar helechos raros en zonas lejanas para comprender la plaga y hallar una cura.",
+                "quiz": {
+                    "pregunta": "Ante la plaga misteriosa, ¿cuál es la mejor opción para actuar?",
+                    "opciones": [
+                        "Investigar nuevas especies vegetales y explorar tierras inexploradas con curiosidad.",
+                        "Resignarse a la escasez de medicina y usar raíces secas convencionales.",
+                        "Culpar a los espíritus de la selva y suspender la recolección.",
+                        "Cortar todos los árboles sanos para que la plaga no tenga dónde asentarse."
+                    ],
+                    "correcta": "Investigar nuevas especies vegetales y explorar tierras inexploradas con curiosidad."
+                }
+            },
+            {
+                "id": "6",
+                "nombre_mundo": "El Templo del Mazo de Granito",
+                "principio": "Hire and Develop the Best (Contratar y Desarrollar a los Mejores)",
+                "emoji": "🏛️",
+                "guardian": {
+                    "nombre": "Bronto",
+                    "especie": "Brontosaurus",
+                    "descripcion_breve": "Maestro de guardianes que busca potenciar los talentos latentes de la isla."
+                },
+                "historia": "La arena defensiva de la región necesita nuevos reclutas para resguardar el Cristal del Caos de las amenazas externas.",
+                "mision": "Entrenar a un joven anquilosaurio asignándole un mentor experimentado y tareas a su medida.",
+                "quiz": {
+                    "pregunta": "¿Cuál es el mejor método para fortalecer la guardia del Templo?",
+                    "opciones": [
+                        "Identificar talentos únicos, desarrollarlos y asignarles misiones que los desafíen.",
+                        "Elegir solo a familiares y amigos cercanos de la aldea por comodidad.",
+                        "Obligar a todos los reclutas a hacer el mismo tipo de labor sin importar sus garras.",
+                        "Hacer todo el trabajo de patrulla tú mismo para no perder tiempo entrenando."
+                    ],
+                    "correcta": "Identificar talentos únicos, desarrollarlos y asignarles misiones que los desafíen."
+                }
+            },
+            {
+                "id": "7",
+                "nombre_mundo": "La Cantera del Murallón Eterno",
+                "principio": "Insist on the Highest Standards (Insistir en los Estándares más Altos)",
+                "emoji": "🧱",
+                "guardian": {
+                    "nombre": "Stego",
+                    "especie": "Stegosaurus",
+                    "descripcion_breve": "Artesano supremo cuyos niveles de calidad rozan la perfección absoluta."
+                },
+                "historia": "La muralla este fue levantada apresuradamente con arcilla blanda y bloques mal alineados que caerán ante el primer temblor.",
+                "mision": "Reemplazar bloques agrietados por granito tallado de alta precisión para erigir una defensa indestructible.",
+                "quiz": {
+                    "pregunta": "Si descubres que un muro defensivo tiene fallas pero el equipo está cansado, ¿qué haces?",
+                    "opciones": [
+                        "Sostener el estándar, demoler lo frágil e insistir en tallar granito firme.",
+                        "Dejar la pared con fisuras para no retrasar los festejos de la aldea.",
+                        "Pintar la arcilla blanda de color gris para disimular las grietas temporalmente.",
+                        "Esperar a que caiga el muro y culpar a los vientos de otoño."
+                    ],
+                    "correcta": "Sostener el estándar, demoler lo frágil e insistir en tallar granito firme."
+                }
+            },
+            {
+                "id": "8",
+                "nombre_mundo": "La Cumbre del Acueducto Colosal",
+                "principio": "Think Big (Pensar en Grande)",
+                "emoji": "🏔️",
+                "guardian": {
+                    "nombre": "Anky",
+                    "especie": "Ankylosaurus",
+                    "descripcion_breve": "Visionario de piedra que sueña con transformar el destino de los valles."
+                },
+                "historia": "La sequía extrema amenaza con secar los estanques vitales de la isla.",
+                "mision": "Convencer a las manadas de erigir un monumental acueducto de granito para traer agua de los glaciares.",
+                "quiz": {
+                    "pregunta": "¿Cómo resolvemos el problema de la sequía a largo plazo?",
+                    "opciones": [
+                        "Proponer un acueducto colosal que traiga agua fresca desde los glaciares nevados.",
+                        "Cavar pequeños charcos efímeros en la arena que se secarán en pocas lunas.",
+                        "Racionar el agua a una sola gota por habitante al día.",
+                        "Esperar que llueva pronto sin hacer ningún esfuerzo colectivo."
+                    ],
+                    "correcta": "Proponer un acueducto colosal que traiga agua fresca desde los glaciares nevados."
+                }
+            },
+            {
+                "id": "9",
+                "nombre_mundo": "El Bosque de la Chispa Voraz",
+                "principio": "Bias for Action (Predisposición a la Acción)",
+                "emoji": "🔥",
+                "guardian": {
+                    "nombre": "Para",
+                    "especie": "Parasaurolophus",
+                    "descripcion_breve": "Veloz estratega forestal que sabe que el tiempo es oro en emergencias."
+                },
+                "historia": "Un rayo desata un incendio forestal que avanza rápidamente hacia los cultivos sagrados.",
+                "mision": "Activar las esclusas de la represa de inmediato sin esperar la aprobación del consejo.",
+                "quiz": {
+                    "pregunta": "Ante un incendio inminente que se acerca a las cosechas, ¿cuál es tu acción?",
+                    "opciones": [
+                        "Actuar de inmediato abriendo la represa y talando árboles secos para crear el cortafuegos.",
+                        "Redactar un pergamino detallado sobre incendios para debatir el mes que viene.",
+                        "Huir a la costa esperando que el viento sople en otra dirección.",
+                        "Esperar una orden firmada por escrito por el gran cacique de la isla."
+                    ],
+                    "correcta": "Actuar de inmediato abriendo la represa y talando árboles secos para crear el cortafuegos."
+                }
+            },
+            {
+                "id": "10",
+                "nombre_mundo": "El Pantano del Adobe Ingenioso",
+                "principio": "Frugality (Frugalidad)",
+                "emoji": "🐊",
+                "guardian": {
+                    "nombre": "Spino",
+                    "especie": "Spinosaurus",
+                    "descripcion_breve": "Ingeniero de pantano capaz de levantar imperios con materiales modestos."
+                },
+                "historia": "La Fortaleza del Valle necesita aislamiento contra el viento invernal, pero no hay oro ni madera sagrada.",
+                "mision": "Utilizar lodo arcilloso, paja seca y ramas caídas para crear un aislante térmico sin costo alguno.",
+                "quiz": {
+                    "pregunta": "Si no tienes monedas de oro ni maderas costosas para abrigar la fortaleza, ¿cómo actúas?",
+                    "opciones": [
+                        "Mezclar lodo local, paja y ramas para crear un aislante térmico excelente y económico.",
+                        "Pedir un préstamo de gemas costoso a los duendes de las montañas lejanas.",
+                        "Dejar la fortaleza expuesta al viento helado sin hacer nada.",
+                        "Abandonar el fuerte y buscar cuevas más cálidas destruyendo el progreso hecho."
+                    ],
+                    "correcta": "Mezclar lodo local, paja y ramas para crear un aislante térmico excelente y económico."
+                }
+            },
+            {
+                "id": "11",
+                "nombre_mundo": "La Fortaleza del Honor Sólido",
+                "principio": "Earn Trust (Ganarse la Confianza)",
+                "emoji": "🛡️",
+                "guardian": {
+                    "nombre": "Compy",
+                    "especie": "Compsognathus",
+                    "descripcion_breve": "Pequeño guardián con una palabra de honor tan firme como una roca."
+                },
+                "historia": "Compy pierde accidentalmente una herramienta sagrada de excavación compartida por el clan.",
+                "mision": "Confesar el descuido ante el artesano jefe y tallar una réplica exacta trabajando toda la noche.",
+                "quiz": {
+                    "pregunta": "¿Cómo logras ganarte el respeto y la confianza de tu comarca?",
+                    "opciones": [
+                        "Reconociendo tus errores con franqueza y trabajando duro para solucionarlos.",
+                        "Escondiendo la herramienta rota bajo la tierra para que nadie sospeche de ti.",
+                        "Culpar al viento travieso o a un aliado inocente del bosque sagrado.",
+                        "Hacer promesas fantásticas que sabes perfectamente que no cumplirás."
+                    ],
+                    "correcta": "Reconociendo tus errores con franqueza y trabajando duro para solucionarlos."
+                }
+            },
+            {
+                "id": "12",
+                "nombre_mundo": "El Abismo del Lago Cristalino",
+                "principio": "Dive Deep (Profundizar / ir al fondo)",
+                "emoji": "🌊",
+                "guardian": {
+                    "nombre": "Masa",
+                    "especie": "Mosasaurus",
+                    "descripcion_breve": "Exploradora de las profundidades marinas obsesionada con los hechos y datos."
+                },
+                "historia": "Las aguas del lago se vuelven ácidas y los pescadores dicen que es magia oscura o un ciclo lunar.",
+                "mision": "Sumergirte a las fosas profundas para medir la conductividad y hallar la grieta de azufre.",
+                "quiz": {
+                    "pregunta": "Si un problema del lago es atribuido a 'ciclos mágicos', ¿cómo actúas?",
+                    "opciones": [
+                        "Sumergirte a medir conductividad e inspeccionar el fondo marino directamente.",
+                        "Aceptar las explicaciones mágicas para no mojar tus garras en el agua.",
+                        "Poner un filtro de ramas flotando en la superficie sin bajar al fondo.",
+                        "Cerrar el lago sagrado y prohibir el paso a todos los habitantes."
+                    ],
+                    "correcta": "Sumergirte a medir conductividad e inspeccionar el fondo marino directamente."
+                }
+            },
+            {
+                "id": "13",
+                "nombre_mundo": "Las Trincheras de la Arena Movediza",
+                "principio": "Have Backbone; Disagree and Commit (Tener Carácter; Disentir y Comprometerse)",
+                "emoji": "🦖",
+                "guardian": {
+                    "nombre": "Iguan",
+                    "especie": "Iguanodon",
+                    "descripcion_breve": "Luchador con convicciones inquebrantables pero fiel al esfuerzo común."
+                },
+                "historia": "El consejo de sabios aprueba cavar trincheras sobre arena movediza inestable porque se ve vistoso.",
+                "mision": "Oponerse con mapas geológicos y respeto pero, al perder la votación final, comprometerse al 100% en reforzar el terreno.",
+                "quiz": {
+                    "pregunta": "¿Qué debes hacer cuando el consejo aprueba un plan con el que estás en desacuerdo?",
+                    "opciones": [
+                        "Objetar con datos y respeto, pero una vez decidido el rumbo, comprometerte al 100%.",
+                        "Guardar silencio desde el inicio para evitar discusiones en la asamblea.",
+                        "Boicotear el muro en secreto para demostrar que la mayoría estaba equivocada.",
+                        "Abandonar el equipo y fundar tu propio reino en otra colina."
+                    ],
+                    "correcta": "Objetar con datos y respeto, pero una vez decidido el rumbo, comprometerte al 100%."
+                }
+            },
+            {
+                "id": "14",
+                "nombre_mundo": "El Huerto de las Frutas Solares",
+                "principio": "Deliver Results (Entregar Resultados)",
+                "emoji": "🍎",
+                "guardian": {
+                    "nombre": "Carnot",
+                    "especie": "Carnotaurus",
+                    "descripcion_breve": "Guerrero incansable que transforma dificultades en cosechas abundantes."
+                },
+                "historia": "Las frutas solares corren peligro de pudrirse por una plaga nocturna imprevista antes de salir el sol.",
+                "mision": "Liderar brigadas con faroles para completar las provisiones a tiempo a pesar de la fatiga del equipo.",
+                "quiz": {
+                    "pregunta": "Tu equipo de cosecha está muy cansado ante una plaga nocturna, ¿cuál es tu deber?",
+                    "opciones": [
+                        "Liderar el hito reorganizando tareas y alumbrando el camino para asegurar la cosecha.",
+                        "Escribir un bonito informe justificando por qué la fruta se echó a perder.",
+                        "Cosechar solo la fruta de las ramas bajas y marcharte a dormir temprano.",
+                        "Culpar a la lluvia por arruinar los canastos de mimbre de la aldea."
+                    ],
+                    "correcta": "Liderar el hito reorganizando tareas y alumbrando el camino para asegurar la cosecha."
+                }
+            },
+            {
+                "id": "15",
+                "nombre_mundo": "La Arena del Sauce Gigante",
+                "principio": "Strive to be Earth’s Best Employer (Esforzarse por ser el Mejor Empleador de la Tierra)",
+                "emoji": "🌳",
+                "guardian": {
+                    "nombre": "Ovir",
+                    "especie": "Oviraptor",
+                    "descripcion_breve": "Líder empático enfocado en crear el entorno más seguro y motivador."
+                },
+                "historia": "Los constructores de la muralla están heridos y exhaustos de cargar piedras gigantescas.",
+                "mision": "Fabricar dedales de cuero protector, colocar estanques de agua fresca y estructurar turnos saludables.",
+                "quiz": {
+                    "pregunta": "¿Cómo consigues que tus artesanos construyan la fortaleza con éxito eterno?",
+                    "opciones": [
+                        "Garantizando su seguridad física, su motivación y estableciendo turnos saludables.",
+                        "Gritándoles que aguanten las heridas porque el muro debe acabarse hoy.",
+                        "Dándoles jarabes estimulantes para mantenerlos despiertos tres días seguidos.",
+                        "Ignorar sus garras heridas argumentando que el dolor es parte del crecimiento."
+                    ],
+                    "correcta": "Garantizando su seguridad física, su motivación y estableciendo turnos saludables."
+                }
+            },
+            {
+                "id": "16",
+                "nombre_mundo": "Cumbre del Refugio Colosal",
+                "principio": "Success and Scale Bring Broad Responsibility (El Éxito y la Escala Traen Gran Responsabilidad)",
+                "emoji": "🦅",
+                "guardian": {
+                    "nombre": "Giga",
+                    "especie": "Giganotosaurus",
+                    "descripcion_breve": "Coloso de gran corazón consciente de que cada pisada afecta al valle."
+                },
+                "historia": "La gran Fortaleza es el faro del archipiélago, pero consume demasiada leña y está erosionando los valles de los alrededores.",
+                "mision": "Reforestar las tierras erosionadas de la comarca y compartir tecnología hidráulica con las pequeñas aldeas.",
+                "quiz": {
+                    "pregunta": "Cuando tu fortaleza se vuelve la más grande y próspera de la isla, ¿cuál es tu deber?",
+                    "opciones": [
+                        "Asumir el impacto de tus recursos colosales, reforestar la tierra y apoyar a las comarcas vecinas.",
+                        "Ignorar a las aldeas desérticas argumentando que el éxito te da derecho sobre todos los recursos.",
+                        "Construir muros más altos para no ver cómo se erosionan los valles de los alrededores.",
+                        "Vender toda la madera sobrante de los vecinos para ganar más gemas de oro."
+                    ],
+                    "correcta": "Asumir el impacto de tus recursos colosales, reforestar la tierra y apoyar a las comarcas vecinas."
+                }
+            }
+        ];
+
+        let currentWorld = null;
+
+        function getProgress() {
+            try {
+                return JSON.parse(localStorage.getItem('dino_progress') || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveProgress(id) {
+            const progress = getProgress();
+            // Store both as string and support comparison easily
+            const idStr = String(id);
+            if (!progress.includes(idStr)) {
+                progress.push(idStr);
+                localStorage.setItem('dino_progress', JSON.stringify(progress));
+            }
+            updateCompletedCount();
+        }
+
+        function updateCompletedCount() {
+            const progress = getProgress();
+            document.getElementById('completed-count').textContent = progress.length;
+        }
+
+        function resetProgress() {
+            if (confirm("¿Estás seguro de reiniciar todo tu progreso de Dino-Aventura?")) {
+                localStorage.setItem('dino_progress', '[]');
+                playSound('click');
+                updateCompletedCount();
+                renderMenu();
+                volverAlMenu();
+            }
+        }
+
+        function renderMenu() {
+            const menu = document.getElementById('menu');
+            const progress = getProgress();
+            menu.innerHTML = '';
+            
+            mundos.forEach(m => {
+                const isCompleted = progress.includes(String(m.id)) || progress.includes(Number(m.id));
+                const btn = document.createElement('button');
+                btn.className = `group p-5 bg-white rounded-2xl shadow-sm border ${isCompleted ? 'border-emerald-400 bg-emerald-50/70' : 'border-slate-200'} hover:border-emerald-500 hover:shadow-md transition text-left relative flex flex-col justify-between h-44 active:scale-98`;
+                
+                btn.innerHTML = `
+                    <div class="space-y-1 w-full">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs font-mono font-bold tracking-widest text-slate-400 uppercase">MUNDO 0${m.id}</span>
+                            ${isCompleted ? '<span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold flex items-center gap-1">✅ Listo</span>' : ''}
+                        </div>
+                        <h3 class="font-black text-slate-800 text-lg leading-tight pt-1">
+                            ${m.nombre_mundo}
+                        </h3>
+                    </div>
+                    
+                    <div class="w-full space-y-2 mt-4">
+                        <div class="h-px bg-slate-100 w-full"></div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold text-slate-500 font-mono">
+                                ${m.principio.split(' (')[0]}
+                            </span>
+                            <span class="text-emerald-600 font-bold group-hover:translate-x-1 transition-transform">Explorar →</span>
+                        </div>
+                    </div>
+                `;
+                btn.onclick = () => {
+                    playSound('click');
+                    mostrarMundo(m);
+                };
+                menu.appendChild(btn);
+            });
+            updateCompletedCount();
+        }
+
+        function mostrarMundo(m) {
+            currentWorld = m;
+            document.getElementById('menu').classList.add('hidden');
+            
+            const progress = getProgress();
+            const isCompleted = progress.includes(String(m.id)) || progress.includes(Number(m.id));
+            
+            const detalle = document.getElementById('detalle');
+            detalle.classList.remove('hidden');
+            
+            document.getElementById('contenido-mundo').innerHTML = `
+                <div class="flex items-start gap-4 mb-6 border-b border-slate-100 pb-6">
+                    <div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center text-3xl shrink-0">
+                        ${m.emoji || '🦖'}
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-mono font-bold tracking-wider text-slate-400 uppercase">Mundo ${m.id} de 16</span>
+                            ${isCompleted ? '<span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold">✓ COMPLETADO</span>' : ''}
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-slate-800 tracking-tight leading-none mt-1">${m.nombre_mundo}</h2>
+                        <p class="text-xs text-emerald-700 font-bold mt-1.5 font-mono">${m.principio}</p>
+                    </div>
+                </div>
+
+                <!-- Guardian Info -->
+                <div class="p-4 bg-slate-50 border border-slate-200/60 rounded-2xl text-xs mb-6 flex gap-3 items-center">
+                    <span class="text-2xl">🦖</span>
+                    <div>
+                        <span class="font-bold text-slate-700">Guardián: ${m.guardian.nombre} el ${m.guardian.especie}</span>
+                        <p class="text-slate-500">${m.guardian.descripcion_breve}</p>
+                    </div>
+                </div>
+
+                <!-- Lore & Mission Card -->
+                <div class="space-y-4 mb-6">
+                    <div class="p-4 bg-amber-50/60 border border-amber-200/50 rounded-2xl">
+                        <span class="text-xs font-mono text-amber-800 font-bold uppercase tracking-wider block mb-1">📜 Historia de la Comarca</span>
+                        <p class="text-sm text-slate-700 italic">"${m.historia}"</p>
+                    </div>
+                    <div class="p-4 bg-emerald-50 border border-emerald-100 rounded-2xl">
+                        <span class="text-xs font-mono text-emerald-800 font-bold uppercase tracking-wider block mb-1">⚔️ Misión de Liderazgo</span>
+                        <p class="text-sm text-slate-800 font-bold">${m.mision}</p>
+                    </div>
+                </div>
+
+                <!-- Scenario Quiz -->
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 md:p-6">
+                    <h4 class="font-black text-slate-800 text-base mb-4 flex items-start gap-2">
+                        <span class="text-emerald-600">❓</span>
+                        <span>${m.quiz.pregunta}</span>
+                    </h4>
+                    
+                    <div class="space-y-2.5" id="quiz-options">
+                        ${m.quiz.opciones.map((opt, idx) => `
+                            <button onclick="verificarRespuesta(this, '${opt.replace(/'/g, "\\'")}', '${m.quiz.correcta.replace(/'/g, "\\'")}')" 
+                                    class="w-full text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50/30 hover:border-emerald-300 transition text-sm font-bold text-slate-700 leading-snug">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    
+                    <div id="resultado" class="mt-4 font-bold text-sm hidden p-4 rounded-xl border animate-fade-in"></div>
+                </div>
+            `;
+        }
+
+        function verificarRespuesta(button, seleccion, correcta) {
+            const res = document.getElementById('resultado');
+            const buttons = document.querySelectorAll('#quiz-options button');
+            
+            // Disable all buttons to prevent double-click
+            buttons.forEach(btn => btn.setAttribute('disabled', 'true'));
+            
+            res.classList.remove('hidden');
+
+            if (seleccion === correcta) {
+                playSound('success');
+                saveProgress(currentWorld.id);
+                
+                button.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 text-sm font-bold leading-snug";
+                res.innerHTML = "✅ ¡Correcto! Has demostrado el valor de este principio. Tu sabiduría inspira a la comarca prehistórica.";
+                res.className = "mt-4 p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 font-bold text-sm animate-fade-in";
+                
+                setTimeout(() => {
+                    volverAlMenu();
+                }, 1800);
+            } else {
+                playSound('fail');
+                button.className = "w-full text-left p-4 rounded-xl border-2 border-rose-400 bg-rose-50 text-rose-800 text-sm font-bold leading-snug";
+                res.innerHTML = "❌ Intenta de nuevo, piensa en el principio del guardián y el bien común de la isla.";
+                res.className = "mt-4 p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 font-bold text-sm animate-fade-in";
+                
+                // Allow retrying
+                setTimeout(() => {
+                    res.classList.add('hidden');
+                    buttons.forEach(btn => {
+                        btn.removeAttribute('disabled');
+                        if (btn !== button) {
+                            btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-emerald-50/30 hover:border-emerald-300 transition text-sm font-bold text-slate-700 leading-snug";
+                        }
+                    });
+                }, 1600);
+            }
+        }
+
+        function volverAlMenu() {
+            document.getElementById('menu').classList.remove('hidden');
+            document.getElementById('detalle').classList.add('hidden');
+            renderMenu();
+        }
+
+        // Init App
+        window.onload = () => {
+            renderMenu();
+        };
+    </script>
+</body>
+</html>

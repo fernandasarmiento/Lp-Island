@@ -1,0 +1,354 @@
+[
+  {
+    "id": 1,
+    "nombre_mundo": "Pradera del Fuego Sagrado",
+    "principio": "Customer Obsession",
+    "guardian": {
+      "nombre": "Tricy",
+      "especie": "Triceratops",
+      "descripcion_breve": "Protectora incansable de los nidos vulnerables de la comarca."
+    },
+    "historia": "Una tormenta gélida amenaza la pradera y las crías están en peligro de congelarse. Tricy debe distribuir brasas calientes de inmediato a cada nido en lugar de guardarlas en su Fortaleza central.",
+    "mision": "Diseñar y trazar un trineo de distribución de brasas calientes para proteger a los nidos vulnerables de la comarca antes de que llegue la tempestad.",
+    "quiz": {
+      "pregunta": "¿Cuál es la mejor manera de iniciar una cruzada en la pradera?",
+      "opciones": [
+        "Llevar el calor directo a los nidos desprotegidos de las crías.",
+        "Refugiarse en la Fortaleza de los ancianos y líderes adultos.",
+        "Debatir qué tipo de carbón es más elegante para el invierno.",
+        "Esperar a ver si cambia el clima solo sin gastar energía."
+      ],
+      "correcta": "Llevar el calor directo a los nidos desprotegidos de las crías."
+    }
+  },
+  {
+    "id": 2,
+    "nombre_mundo": "Cañón del Puente Ancestral",
+    "principio": "Ownership",
+    "guardian": {
+      "nombre": "Rex",
+      "especie": "Tyrannosaurus Rex",
+      "descripcion_breve": "Líder de patrulla que vigila el bienestar general de la isla."
+    },
+    "historia": "El puente de piedra sagrado que une las regiones de la isla cruje peligrosamente. Aunque no está en su ruta de patrulla habitual, Rex debe detenerse y repararlo con maderos antes de que colapse y aísle a la mitad de la isla.",
+    "mision": "Recolectar troncos de pino fuerte de la zona para reparar las grietas estructurales del puente ancestral de inmediato.",
+    "quiz": {
+      "pregunta": "Si un puente de paso común cruje pero no está en tu ruta asignada, ¿qué haces?",
+      "opciones": [
+        "Detenerte a repararlo de inmediato por el bien común de la Región.",
+        "Cruzar rápido antes de que se caiga y seguir tu camino individual.",
+        "Esperar a que la manada vecina se encargue del trabajo duro.",
+        "Redactar un pergamino quejándote al consejo de sabios por el descuido."
+      ],
+      "correcta": "Detenerte a repararlo de inmediato por el bien común de la Región."
+    }
+  },
+  {
+    "id": 3,
+    "nombre_mundo": "Cuevas de Vapor y Bambú",
+    "principio": "Invent and Simplify",
+    "guardian": {
+      "nombre": "Ptero",
+      "especie": "Pterodáctilo",
+      "descripcion_breve": "Señor de los cielos que busca soluciones sencillas pero revolucionarias."
+    },
+    "historia": "Las cuevas de agua caliente sufren una gran acumulación de vapor basáltico y corren el riesgo de explotar. El jugador debe usar bambú hueco local para fabricar conductos sencillos que liberen la presión en lugar de forjar tubos metálicos complejos.",
+    "mision": "Construir una red de canales de bambú ligero para aliviar la presión de vapor volcánico rápidamente.",
+    "quiz": {
+      "pregunta": "¿Cómo resolvemos el peligro del vapor acumulado en las cuevas?",
+      "opciones": [
+        "Usando canales de bambú del lugar de forma simple y ágil.",
+        "Fundiendo metales pesados para tuberías gigantescas de cobre.",
+        "Exigiendo a los aliados que soplen con palmas secas todo el día.",
+        "Clausurando las cuevas sagradas para siempre para evitar riesgos."
+      ],
+      "correcta": "Usando canales de bambú del lugar de forma simple y ágil."
+    }
+  },
+  {
+    "id": 4,
+    "nombre_mundo": "Ladera del Viento Sutil",
+    "principio": "Are Right, A Lot",
+    "guardian": {
+      "nombre": "Allo",
+      "especie": "Allosaurus",
+      "descripcion_breve": "Estratega militar con agudos instintos y gran disposición a escuchar."
+    },
+    "historia": "Allo detecta grietas invisibles en la ladera este que señalan un inminente deslave, pero la manada prefiere quedarse por comodidad. Allo debe cruzar datos meteorológicos y convencerlos antes del desastre.",
+    "mision": "Recopilar datos de humedad de la tierra y guiar a la manada a una retirada táctica antes del derrumbe de la ladera.",
+    "quiz": {
+      "pregunta": "¿Cómo demuestra Allo que su intuición sobre la ladera es la correcta?",
+      "opciones": [
+        "Contrastando la humedad del suelo con datos objetivos de la Región.",
+        "Gritando y asustando a los habitantes para que huyan por pánico.",
+        "Tirando piedras a ver si la ladera se cae antes de tiempo por azar.",
+        "Esperando a que ocurra el deslave para decir 'se los advertí' al grupo."
+      ],
+      "correcta": "Contrastando la humedad del suelo con datos objetivos de la Región."
+    }
+  },
+  {
+    "id": 5,
+    "nombre_mundo": "Selva de las Bayas de Jade",
+    "principio": "Learn and Be Curious",
+    "guardian": {
+      "nombre": "Veloci",
+      "especie": "Velociraptor",
+      "descripcion_breve": "Explorador insaciable que adora descifrar secretos botánicos."
+    },
+    "historia": "Una plaga misteriosa está secando las bayas medicinales de la Región. Veloci debe viajar a tierras lejanas para comprender la resistencia de nuevos helechos e inventar una cura natural.",
+    "mision": "Investigar plantas raras en zonas inexploradas y asimilar sus propiedades curativas para detener la plaga del jade.",
+    "quiz": {
+      "pregunta": "Ante la plaga que seca las plantas medicinales, ¿cuál es la mejor opción?",
+      "opciones": [
+        "Investigar especies vegetales nuevas en tierras inexploradas del Mundo.",
+        "Resignarse a la escasez de medicina y usar raíces secas del huerto.",
+        "Culpar a los espíritus de la selva y declarar una cuarentena perpetua.",
+        "Cortar todas las plantas para que la plaga no se extienda más."
+      ],
+      "correcta": "Investigar especies vegetales nuevas en tierras inexploradas del Mundo."
+    }
+  },
+  {
+    "id": 6,
+    "nombre_mundo": "Templo del Mazo de Granito",
+    "principio": "Hire and Develop the Best",
+    "guardian": {
+      "nombre": "Bronto",
+      "especie": "Brontosaurus",
+      "descripcion_breve": "Maestro de guardianes que busca potenciar los talentos latentes de la isla."
+    },
+    "historia": "La arena defensiva de la Región necesita nuevos reclutas para resguardar el Cristal del Caos. Bronto entrena a un joven anquilosaurio torpe asignándole un mentor y tareas de barricadas de piedra a su medida.",
+    "mision": "Reclutar aspirantes con potencial, asignarlos a maestros experimentados y entrenarlos en las barricadas.",
+    "quiz": {
+      "pregunta": "¿Cuál es el mejor método para fortalecer la guardia del Templo?",
+      "opciones": [
+        "Identificar talentos únicos y asignarles misiones que los desafíen.",
+        "Elegir solo a amigos del pueblo por comodidad en la arena.",
+        "Obligar a todos a entrenar de forma idéntica sin importar sus garras.",
+        "Hacer todo el trabajo tú mismo para no perder tiempo entrenando."
+      ],
+      "correcta": "Identificar talentos únicos and asignarles misiones que los desafíen."
+    }
+  },
+  {
+    "id": 7,
+    "nombre_mundo": "Cantera del Murallón Eterno",
+    "principio": "Insist on the Highest Standards",
+    "guardian": {
+      "nombre": "Stego",
+      "especie": "Stegosaurus",
+      "descripcion_breve": "Artesano supremo cuyos niveles de calidad rozan la perfección."
+    },
+    "historia": "La muralla este fue levantada apresuradamente con arcilla blanda y bloques mal alineados que caerán ante el primer temblor. Stego decide demoler lo dañado e insistir en granito firme con juntas niveladas a la perfección.",
+    "mision": "Reemplazar bloques agrietados por granito tallado de alta precisión para erigir una defensa indestructible.",
+    "quiz": {
+      "pregunta": "Si descubres que un muro defensivo tiene fallas pero el equipo está muy cansado, ¿qué haces?",
+      "opciones": [
+        "Sostener el estándar, demoler lo frágil y tallar bloques de granito macizo.",
+        "Dejar la pared así para no retrasar los festejos de la victoria común.",
+        "Pintar la arcilla blanda de color gris para disimular las grietas.",
+        "Esperar a que caiga el muro y culpar a los vientos de otoño."
+      ],
+      "correcta": "Sostener el estándar, demoler lo frágil y tallar bloques de granito macizo."
+    }
+  },
+  {
+    "id": 8,
+    "nombre_mundo": "Cumbre del Acueducto Colosal",
+    "principio": "Think Big",
+    "guardian": {
+      "nombre": "Anky",
+      "especie": "Ankylosaurus",
+      "descripcion_breve": "Visionario de piedra que sueña con transformar el destino de los valles."
+    },
+    "historia": "La sequía amenaza con secar los estanques de la isla. Mientras otros sugieren cavar pequeños charcos efímeros, Anky convence a las manadas de erigir un monumental acueducto de granito para traer agua desde los glaciares de la cumbre.",
+    "mision": "Diseñar y liderar la construcción de un gigantesco canal de piedra para regar toda la Región con agua glacial.",
+    "quiz": {
+      "pregunta": "¿Cómo resolvemos el problema de la sequía a largo plazo en este Mundo?",
+      "opciones": [
+        "Proponer un acueducto colosal que traiga agua desde los glaciares nevados.",
+        "Cavar pequeños pozos efímeros que se secarán en pocas lunas.",
+        "Racionar la bebida a una sola gota por habitante al día.",
+        "Rezar para que llueva pronto sin hacer ningún esfuerzo colectivo."
+      ],
+      "correcta": "Proponer un acueducto colosal que traiga agua desde los glaciares nevados."
+    }
+  },
+  {
+    "id": 9,
+    "nombre_mundo": "Bosque de la Chispa Voraz",
+    "principio": "Bias for Action",
+    "guardian": {
+      "nombre": "Para",
+      "especie": "Parasaurolophus",
+      "descripcion_breve": "Veloz estratega forestal que sabe que el tiempo es oro."
+    },
+    "historia": "Un rayo desata un incendio que avanza hacia los cultivos sagrados. Sin tiempo para convocar al consejo de ancianos de la isla, Para debe tomar la iniciativa de inmediato y desviar el agua de la represa para humedecer el terreno.",
+    "mision": "Activar las esclusas de la represa y derribar árboles secos para crear un cortafuegos antes de que el fuego se propague.",
+    "quiz": {
+      "pregunta": "Ante un incendio inminente que se acerca a las cosechas, ¿cuál es tu acción?",
+      "opciones": [
+        "Actuar de inmediato abriendo la represa y talando árboles secos.",
+        "Redactar un largo informe detallado sobre incendios para debatir el mes que viene.",
+        "Huir a la costa esperando que el viento sople en otra dirección.",
+        "Esperar una orden firmada por escrito por el gran cacique de la isla."
+      ],
+      "correcta": "Actuar de inmediato abriendo la represa y talando árboles secos."
+    }
+  },
+  {
+    "id": 10,
+    "nombre_mundo": "Pantano del Adobe Ingenioso",
+    "principio": "Frugality",
+    "guardian": {
+      "nombre": "Spino",
+      "especie": "Spinosaurus",
+      "descripcion_breve": "Ingeniero de pantano capaz de levantar imperios con materiales modestos."
+    },
+    "historia": "La Fortaleza del Valle necesita aislamiento contra el viento invernal, pero no hay oro ni madera sagrada. Spino debe utilizar lodo arcilloso local, paja seca y ramas caídas para crear un aislante térmico perfecto sin costo alguno.",
+    "mision": "Mezclar materiales simples del pantano para revestir las murallas de la Fortaleza sin gastar recursos valiosos de la isla.",
+    "quiz": {
+      "pregunta": "Si no tienes monedas de oro ni madera de lujo para abrigar la fortaleza, ¿cómo actúas?",
+      "opciones": [
+        "Mezclar lodo local, paja y ramas para crear un aislante térmico excelente.",
+        "Pedir un préstamo de gemas costoso a los duendes de las montañas lejanas.",
+        "Dejar la fortaleza expuesta al viento helado sin hacer nada.",
+        "Abandonar el fuerte y buscar cuevas más cálidas destruyendo el progreso hecho."
+      ],
+      "correcta": "Mezclar lodo local, paja y ramas para crear un aislante térmico excelente."
+    }
+  },
+  {
+    "id": 11,
+    "nombre_mundo": "Fortaleza del Honor Sólido",
+    "principio": "Earn Trust",
+    "guardian": {
+      "nombre": "Compy",
+      "especie": "Compsognathus",
+      "descripcion_breve": "Pequeño guardián con una palabra de honor tan firme como una roca."
+    },
+    "historia": "Compy pierde accidentalmente una herramienta sagrada de excavación. En lugar de culpar al viento o esconder el hecho, confiesa su descuido ante el artesano jefe y trabaja toda la noche para tallar una réplica exacta.",
+    "mision": "Confesar el error y labrar una nueva punta de piedra fina antes del amanecer para restablecer la confianza.",
+    "quiz": {
+      "pregunta": "¿Cómo logras ganarte el respeto y la confianza de tu comarca?",
+      "opciones": [
+        "Reconociendo tus errores con franqueza y trabajando duro para solucionarlos.",
+        "Escondiendo la herramienta rota bajo la tierra para que nadie sospeche de ti.",
+        "Culpar al viento travieso o a un aliado inocente del bosque sagrado.",
+        "Hacer promesas fantásticas que sabes perfectamente que no cumplirás."
+      ],
+      "correcta": "Reconociendo tus errores con franqueza y trabajando duro para solucionarlos."
+    }
+  },
+  {
+    "id": 12,
+    "nombre_mundo": "Abismo del Lago Cristalino",
+    "principio": "Dive Deep",
+    "guardian": {
+      "nombre": "Masa",
+      "especie": "Mosasaurus",
+      "descripcion_breve": "Exploradora de las profundidades marinas obsesionada con los hechos y datos."
+    },
+    "historia": "Las aguas del lago se vuelven ácidas y los pescadores dicen que es magia oscura o un ciclo lunar. Masa se sumerge a las fosas profundas para medir la conductividad y halla una grieta volcánica emitiendo azufre.",
+    "mision": "Sumergirte en la fosa abisal, tomar muestras de azufre y sellar la grieta volcánica profunda con arcilla volcánica.",
+    "quiz": {
+      "pregunta": "Si un problema del lago es atribuido a 'ciclos mágicos', ¿cómo actúas?",
+      "opciones": [
+        "Sumergirte a medir conductividad e inspeccionar el fondo marino directamente.",
+        "Aceptar las explicaciones mágicas para no mojar tus garras en el agua.",
+        "Poner un filtro de ramas flotando en la superficie sin bajar al fondo.",
+        "Cerrar el lago sagrado y prohibir el paso a todos los habitantes."
+      ],
+      "correcta": "Sumergirte a medir conductividad e inspeccionar el fondo marino directamente."
+    }
+  },
+  {
+    "id": 13,
+    "nombre_mundo": "Trincheras de la Arena Movediza",
+    "principio": "Have Backbone; Disagree and Commit",
+    "guardian": {
+      "nombre": "Iguan",
+      "especie": "Iguanodon",
+      "descripcion_breve": "Luchador con convicciones inquebrantables pero fiel al esfuerzo común."
+    },
+    "historia": "El consejo de sabios aprueba cavar trincheras de defensa sobre arena movediza inestable porque se ve vistosa. Iguan se opone con mapas lógicos pero, al perder la votación final por la mayoría, lidera la brigada para reforzar el terreno.",
+    "mision": "Presentar tus mapas geográficos de riesgo ante el consejo y luego colaborar activamente para reforzar la trinchera aprobada.",
+    "quiz": {
+      "pregunta": "¿Qué debes hacer cuando el consejo de la comarca aprueba un plan con el que estás en desacuerdo?",
+      "opciones": [
+        "Objetar con datos y respeto, pero una vez decidido el rumbo, comprometerte al 100%.",
+        "Guardar silencio desde el inicio para evitar discusiones en la asamblea.",
+        "Boicotear el muro en secreto para demostrar que la mayoría estaba equivocada.",
+        "Abandonar el equipo y fundar tu propio reino en otra colina."
+      ],
+      "correcta": "Objetar con datos y respeto, pero una vez decidido el rumbo, comprometerte al 100%."
+    }
+  },
+  {
+    "id": 14,
+    "nombre_mundo": "Huerto de las Frutas Solares",
+    "principio": "Deliver Results",
+    "guardian": {
+      "nombre": "Carnot",
+      "especie": "Carnotaurus",
+      "descripcion_breve": "Guerrero incansable que transforma dificultades en cosechas abundantes."
+    },
+    "historia": "Las frutas solares corren peligro de pudrirse por una plaga imprevista antes de salir el sol. A pesar de la fatiga del equipo de recolección, Carnot diseña faroles de resina y lidera el hito para completar las provisiones.",
+    "mision": "Organizar brigadas con faroles para salvar las cosechas frutales antes de los primeros rayos de luz.",
+    "quiz": {
+      "pregunta": "Tu equipo de cosecha está muy cansado ante una plaga nocturna, ¿cuál es tu deber?",
+      "opciones": [
+        "Liderar el hito reorganizando tareas y alumbrando el camino para asegurar la cosecha.",
+        "Escribir un bonito informe justificando por qué la fruta se echó a perder.",
+        "Cosechar solo la fruta de las ramas bajas y marcharte a dormir temprano.",
+        "Culpar a la lluvia por arruinar los canastos de mimbre de la aldea."
+      ],
+      "correcta": "Liderar el hito reorganizando tareas y alumbrando el camino para asegurar la cosecha."
+    }
+  },
+  {
+    "id": 15,
+    "nombre_mundo": "Arena del Sauce Gigante",
+    "principio": "Strive to be Earth’s Best Employer",
+    "guardian": {
+      "nombre": "Ovir",
+      "especie": "Oviraptor",
+      "descripcion_breve": "Líder empático enfocado en crear el entorno de aventura más seguro y motivador."
+    },
+    "historia": "Los constructores de la muralla están heridos y exhaustos de cargar piedras. Ovir detiene la marcha para fabricar dedales de cuero protector, colocar estanques de agua fría y estructurar turnos de descanso rotativos.",
+    "mision": "Dotar de dedales de cuero grueso y organizar turnos de descanso saludables para las brigadas de construcción.",
+    "quiz": {
+      "pregunta": "¿Cómo consigues que tus artesanos construyan la fortaleza con éxito eterno?",
+      "opciones": [
+        "Garantizando su seguridad física, su motivación y estableciendo turnos saludables.",
+        "Gritándoles que aguanten las heridas porque el muro debe acabarse hoy.",
+        "Dándoles jarabes estimulantes para mantenerlos despiertos tres días seguidos.",
+        "Ignorar sus garras heridas argumentando que el dolor es parte del crecimiento."
+      ],
+      "correcta": "Garantizando su seguridad física, su motivación y estableciendo turnos saludables."
+    }
+  },
+  {
+    "id": 16,
+    "nombre_mundo": "Summit of Colossus Shelter",
+    "principio": "Success and Scale Bring Broad Responsibility",
+    "guardian": {
+      "nombre": "Giga",
+      "especie": "Giganotosaurus",
+      "descripcion_breve": "Coloso de gran corazón consciente de que cada pisada afecta al valle."
+    },
+    "historia": "La Fortaleza de Giga es el faro del archipiélago, pero consume demasiada leña y está erosionando los valles vecinos. Giga decide trazar nuevas rutas de transporte sobre piedra y compartir calor hidráulico con las aldeas pequeñas.",
+    "mision": "Reforestar las tierras erosionadas de la isla y compartir tecnología hidráulica con las pequeñas comarcas vecinas.",
+    "quiz": {
+      "pregunta": "Cuando tu fortaleza se vuelve la más grande y próspera de la isla, ¿cuál es tu deber?",
+      "opciones": [
+        "Asumir el impacto de tus recursos colosales, reforestar la tierra y apoyar a las comarcas vecinas.",
+        "Ignorar a las aldeas desérticas argumentando que el éxito te da derecho sobre todos los recursos.",
+        "Construir muros más altos para no ver cómo se erosionan los valles de los alrededores.",
+        "Vender toda la madera sobrante de los vecinos para ganar más gemas de oro."
+      ],
+      "correcta": "Asumir el impacto de tus recursos colosales, reforestar la tierra y apoyar a las comarcas vecinas."
+    }
+  }
+]
